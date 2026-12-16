@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adwaith J, medical imaging forensics and ML</title>
+<meta name="description" content="Adwaith J, B.Tech CSE (AI and Data Science) at IIIT Kottayam. Generative vision pipelines and benchmarks for detecting AI-generated medical images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f4f6;
+    --ink: #11151c;
+    --muted: #596070;
+    --rule: #d3d8e0;
+    --accent: #4a35c4;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1218;
+      --ink: #e9ebf0;
+      --muted: #9aa3b2;
+      --rule: #28303d;
+      --accent: #a99cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  main { max-width: 58rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+
+  header h1 {
+    font: 600 clamp(2.6rem, 8vw, 4.6rem)/1.02 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+  }
+  header p.lead {
+    font: 400 clamp(1.25rem, 3vw, 1.65rem)/1.4 var(--serif);
+    max-width: 36rem;
+    margin: 0 0 1.5rem;
+  }
+  nav.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 500; }
+
+  section { margin-top: 4rem; }
+  h2 {
+    font: 600 1.5rem/1.2 var(--serif);
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child { border-bottom: 0; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row h3 { font: 600 1.1rem/1.35 var(--sans); margin: 0 0 0.35rem; }
+  .row p { margin: 0 0 0.5rem; max-width: 40rem; }
+  .row p:last-child { margin-bottom: 0; }
+  .prize { font-weight: 600; }
+  footer { margin-top: 4rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 2.5rem; }
+    .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Adwaith J</h1>
+    <p class="lead">I build pipelines that generate AI-made medical images, then benchmark the detectors that try to catch them.</p>
+    <nav class="links" aria-label="Links">
+      <a href="Adwaith_J_Resume_AIML.pdf">Resume (PDF)</a>
+      <a href="https://github.com/AJ-2004-gh">GitHub</a>
+      <a href="https://linkedin.com/in/adwaithj">LinkedIn</a>
+      <a href="mailto:adwaithj24bcd18@iiitkottayam.ac.in">Email</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="research">
+    <h2 id="research">Research</h2>
+    <div class="row">
+      <div class="meta">In preparation, Elsevier</div>
+      <div>
+        <h3>Scalable Deepfake Detection in Medical Imaging</h3>
+        <p>A benchmark of ten vision architectures and six attribution methods on forged brain MRI, with pixel-exact ground-truth masks and compute profiling on T4 and A100 GPUs.</p>
+        <p>I built the DICOM-to-PNG preprocessing and the SDXL forgery-generation pipeline, and ran the SDXL detection benchmark on an A100. All five architectures tested detected the SDXL fakes almost perfectly. Perturbation-based forgeries were harder, and a subject-grouped holdout lowered mean test AUC from 0.945 to 0.854.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">In preparation</div>
+      <div>
+        <h3>MedFake-Bench: authentic and diffusion-generated medical images</h3>
+        <p>A paired benchmark across 8 generation pipelines, 16 public datasets and 7 modalities, in 2D and 3D.</p>
+        <p>I built four of the generation pipelines: 3D breast DCE-MRI (cWDM, 3D U-Net, Pix2Pix), 3D brain MRI (MAISI rectified flow, 9,189 BraTS volume pairs), ultrasound (FLUX.1 dev) and histopathology (MuPaD-512).</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <div class="row">
+      <div class="meta">Google Cloud Gen AI Exchange 2025</div>
+      <div>
+        <h3><a href="https://github.com/AJ-2004-gh/LegalAxis">LegalAxis</a></h3>
+        <p>A multi-agent GenAI co-pilot that checks contracts for compliance. I built the OCR parsing pipeline, the legal research feature and Firebase Authentication.</p>
+        <p class="prize">3rd Runner-Up, one of 40 prize-winning teams from 185K+ teams.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">IEEE MACE hack 26, September 2026</div>
+      <div>
+        <h3>FocusX</h3>
+        <p>An Android app that reads swipe pattern, touch frequency and swipe length to measure how much study time goes to doomscrolling, social media and gaming. I trained the Random Forest that separates normal scrolling from doomscrolling and the Logistic Regression that labels YouTube streams as educational or distracting.</p>
+        <p class="prize">2nd Runner-Up.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">NASA Space Apps 2026, team Orion 26</div>
+      <div>
+        <h3><a href="https://github.com/EchoNASA/ECHO">ECHO</a></h3>
+        <p>An interactive app showing landscape change from NISAR radar data at 7 sites on 5 continents, for the challenge Dancing with the SARs. I built the 3D layers for terrain, water, vegetation and burn scars.</p>
+        <p class="prize">Global Nominee.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">AWS AI for Bharat 2026</div>
+      <div>
+        <h3><a href="https://github.com/AJ-2004-gh/CREO-AI">CREO-AI</a></h3>
+        <p>A conversational and vision-based content platform on Next.js, TypeScript, AWS Bedrock, DynamoDB, S3 and Amplify. The live site was taken down when the hackathon credits ended.</p>
+        <p class="prize">Shortlisted in the initial national round.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Course project, Optimisation Techniques for Data Science</div>
+      <div>
+        <h3><a href="https://github.com/AJ-2004-gh/Opti-break">Opti-Break</a></h3>
+        <p>Twenty-three optimisation algorithms implemented from scratch in pure Python, each paired with a constructed failure case and a detector that flags the failure.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Course project, Artificial Intelligence</div>
+      <div>
+        <h3><a href="https://github.com/NavaneethGN/FocusFlow">FocusFlow</a></h3>
+        <p>An adaptive study scheduler. I built the scheduler engine that uses Half-Life Regression to predict recall decay and time spaced-repetition reviews.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Course project, Parallel and Distributed Computing</div>
+      <div>
+        <h3>Parallel 2D convolution and GPU energy profiling</h3>
+        <p>In a team of three, I measured Tesla T4 energy for a 33.18 megapixel image-sharpening workload (0.643 J end to end) and wrote the comparison of the sequential, OpenMP, MPI and CUDA versions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education and leadership</h2>
+    <div class="row">
+      <div class="meta">2024 to 2028</div>
+      <div>
+        <h3>Indian Institute of Information Technology Kottayam</h3>
+        <p>B.Tech in Computer Science and Engineering (AI and Data Science), CGPA 8.46 out of 10.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">November 2025 to present</div>
+      <div>
+        <h3>Sub Lead, Cloud Computing and IoT, Beta Labs</h3>
+        <p>Co-led a hands-on session on Docker, secure tunnelling, IoT and MCP servers for members of the institute's technical club.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Write to <a href="mailto:adwaithj24bcd18@iiitkottayam.ac.in">adwaithj24bcd18@iiitkottayam.ac.in</a>. Paper links will be added after publication.</p>
+  </footer>
+</main>
+</body>
+</html>
